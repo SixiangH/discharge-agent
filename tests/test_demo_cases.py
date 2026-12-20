@@ -48,7 +48,7 @@ def test_demo_inputs_follow_normal_safety_and_approval_gates(client, index, stat
         assert finding in {item["code"] for item in body["state"]["safety_findings"]}
     case_id = body["case_id"]
     assert client.get(f"/cases/{case_id}/export/final-plan.json").status_code == 409
-    reviewed = client.post(f"/cases/{case_id}/review", json={"decision": "approve", "reviewer_id": "synthetic-demo-test"})
+    reviewed = client.post(f"/cases/{case_id}/review", json={"decision": "approve", "reviewer_id": "synthetic-demo-test", "acknowledged_findings": body["state"].get("review_policy", {}).get("requires_confirmation", [])})
     if status == "escalated":
         assert reviewed.status_code == 409
     else:

@@ -9,6 +9,8 @@ from pydantic import ValidationError
 from app.schemas.patient_schema import FinalDischargePlan, PatientCaseInput, ReviewDecision
 from app.services.draft_generator import get_draft_generator
 from app.tools.retrieval_tool import RetrievalTool
+from app.services.evidence_guard import verify_claims
+from app.services.review_policy import review_policy
 from app.tools.safety_tool import SafetyTool
 from app.tools.medication_schedule_tool import MedicationScheduleTool
 from app.tools.external.medication_evidence_tool import PublicMedicationEvidenceTool
@@ -70,7 +72,7 @@ def construct_patient_state(state: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def enrich_medications_with_external_evidence(state: dict[str, Any]) -> dict[str, Any]:
+def enrich_medications_with_external_evidence(state: dict[str, Any], evidence_path=None) -> dict[str, Any]:
     """Optionally query public terminology and label services with drug names only."""
     enabled = os.getenv("EXTERNAL_EVIDENCE_ENABLED", "false").lower() == "true"
     if not enabled:
@@ -79,20 +81,20 @@ def enrich_medications_with_external_evidence(state: dict[str, Any]) -> dict[str
             "workflow_status": "external_evidence_skipped",
             "audit_log": [_event("enrich_medications_with_external_evidence", "disabled")],
         }
-    result = PublicMedicationEvidenceTool().enrich(state.get("medications", []))
+    result = PublicMedicationEvidenceTool(evidence_path=evidence_path).enrich(state.get("medications", []))
     return {
         **result, "workflow_status": "external_evidence_retrieved",
         "audit_log": [_event("enrich_medications_with_external_evidence", "ok", medication_count=len(result["medications"]), evidence_count=len(result["external_drug_evidence"]))],
     }
 
 
-def retrieve_knowledge(state: dict[str, Any]) -> dict[str, Any]:
+def retrieve_knowledge(state: dict[str, Any], evidence_path=None) -> dict[str, Any]:
     query = " ".join([
         state.get("diagnosis_summary", ""),
         " ".join(item.get("name", "") for item in state.get("medications", [])),
         " ".join(state.get("follow_up_needs", [])),
     ])
-    evidence = RetrievalTool().retrieve(query)
+    evidence = RetrievalTool(evidence_path=evidence_path).retrieve(query)
     return {
         "retrieved_evidence": evidence,
         "workflow_status": "knowledge_retrieved",
@@ -114,6 +116,7 @@ def generate_discharge_instructions(state: dict[str, Any]) -> dict[str, Any]:
             "warning_note_evidence": generated.warning_note_evidence,
             "evidence_mapping_status": "generated",
             "generator": generated.generator,
+            "citations": [item.model_dump() for item in generated.citations],
         },
         "workflow_status": "draft_generated",
         "audit_log": [_event("generate_discharge_instructions", "draft_created", evidence_ids=generated.evidence_ids, generator=generated.generator)],
@@ -133,6 +136,11 @@ def generate_medication_and_followup(state: dict[str, Any]) -> dict[str, Any]:
 
 def safety_check(state: dict[str, Any]) -> dict[str, Any]:
     result = SafetyTool().check(state)
+    verification = verify_claims(state.get("discharge_instructions", {}), state.get("retrieved_evidence", []))
+    result["safety_findings"].extend(verification["findings"])
+    result["review_policy"] = review_policy(result["safety_findings"])
+    result["risk_level"] = "high" if result["review_policy"]["lane"] == "stop" else "medium" if result["safety_findings"] else "low"
+    result["evidence_verification"] = verification
     return {
         **result,
         "workflow_status": "safety_checked",
@@ -143,6 +151,7 @@ def safety_check(state: dict[str, Any]) -> dict[str, Any]:
 def request_human_review(state: dict[str, Any]) -> dict[str, Any]:
     """Persist the pending status before the interrupt pauses graph execution."""
     return {
+        "draft_revision": state.get("draft_revision", 0)+1,
         "human_review_status": "pending",
         "workflow_status": "awaiting_review",
         "audit_log": [_event("request_human_review", "pending", risk_level=state.get("risk_level", "low"))],
@@ -178,9 +187,10 @@ def human_review(state: dict[str, Any]) -> dict[str, Any]:
         "reviewer_id": decision.reviewer_id,
         "reviewer_role": decision.reviewer_role,
         "reviewer_notes": decision.notes,
+        "acknowledged_findings": decision.acknowledged_findings,
         "reviewer_edits": decision.edits,
         "workflow_status": "review_decided",
-        "audit_log": [_event("human_review", decision.decision, reviewer_id=decision.reviewer_id, reviewer_role=decision.reviewer_role)],
+        "audit_log": [_event("human_review", decision.decision, reviewer_id=decision.reviewer_id, reviewer_role=decision.reviewer_role, acknowledged_findings=decision.acknowledged_findings, draft_revision=state.get("draft_revision"))],
     }
 
 
@@ -245,6 +255,11 @@ def finalize_discharge_plan(state: dict[str, Any]) -> dict[str, Any]:
             })
     plan = FinalDischargePlan(
         patient_id=state["patient_id"], status="finalized",
+        warning_notes=instructions.get("warning_notes", []),
+        evidence_verification=state.get("evidence_verification", {}),
+        review_policy=state.get("review_policy", {}),
+        draft_revision=state.get("draft_revision", 1),
+        acknowledged_findings=state.get("acknowledged_findings", []),
         discharge_instructions=instructions.get("care_instructions", []),
         medication_reminders=state.get("medication_reminders", []),
         medication_schedule=state.get("medication_schedule", []),

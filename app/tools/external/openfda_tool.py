@@ -33,7 +33,7 @@ class OpenFdaDrugLabelTool:
             excerpts = {field: record[field][0][:1000] for field in self.evidence_fields if record.get(field)}
             result = {
                 "tool": "openfda", "status": "matched" if record else "not_found", "query": normalized_medication_name,
-                "label_id": record.get("id"), "effective_time": record.get("effective_time"), "evidence_excerpts": excerpts,
+                "label_id": record.get("id"), "effective_time": record.get("effective_time"), "evidence_excerpts": excerpts, "source_record": record,
                 "source_url": self.endpoint, "retrieved_at": datetime.now(timezone.utc).isoformat(), "cache_status": "miss",
             }
         except HTTPError as error:

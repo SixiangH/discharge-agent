@@ -38,7 +38,7 @@ def test_api_persists_case_and_allows_review(tmp_path):
     # A new application instance simulates an API restart. The SQLite graph
     # checkpoint must still allow the pending interrupt to resume.
     restarted_client = TestClient(create_app(database_path, tmp_path / "curated.json"))
-    reviewed = restarted_client.post(f"/cases/{body['case_id']}/review", json={"decision": "approve", "reviewer_id": "api-reviewer"})
+    reviewed = restarted_client.post(f"/cases/{body['case_id']}/review", json={"decision": "approve", "reviewer_id": "api-reviewer", "acknowledged_findings": body["state"].get("review_policy", {}).get("requires_confirmation", [])})
     assert reviewed.status_code == 200
     assert reviewed.json()["workflow_status"] == "finalized"
     final_export = restarted_client.get(f"/cases/{body['case_id']}/export/final-plan.json")

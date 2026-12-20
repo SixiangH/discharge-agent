@@ -1,0 +1,102 @@
+{
+  "verified_at": "2026-12-01T11:57:02.920601+00:00",
+  "project": "discharge-agent",
+  "job_id": "c45b3cea-122d-4507-a3f1-56b01680a241",
+  "job_status": "succeeded",
+  "workflow_status": "awaiting_review",
+  "generator": "openai_structured:gpt-4.1-mini",
+  "root_run_id": "01a23177-0149-7716-a933-5e8681a51c58",
+  "project_id": "6553e3a7-ae69-44b5-9db3-f0d759462037",
+  "local_span_count": 15,
+  "cloud_span_count": 15,
+  "all_cloud_inputs_empty": true,
+  "only_redacted_cloud_outputs": true,
+  "automatic_graph_traces": 0,
+  "cloud_errors": 0,
+  "root_duration_ms": 6766.416,
+  "model_usage": [
+    {
+      "name": "education.generate",
+      "input_tokens": 1145,
+      "output_tokens": 361
+    }
+  ],
+  "nodes": [
+    {
+      "name": "node.human_review",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.request_human_review",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "hook.verify_evidence",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.safety_check",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.generate_medication_and_followup",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "education.generate",
+      "kind": "llm",
+      "has_parent": true
+    },
+    {
+      "name": "node.generate_discharge_instructions",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.retrieve_knowledge",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "evidence.local_lookup",
+      "kind": "retriever",
+      "has_parent": true
+    },
+    {
+      "name": "evidence.local_lookup",
+      "kind": "retriever",
+      "has_parent": true
+    },
+    {
+      "name": "node.enrich_medications_with_external_evidence",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.construct_patient_state",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.validate_case",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "node.receive_case",
+      "kind": "chain",
+      "has_parent": true
+    },
+    {
+      "name": "workflow",
+      "kind": "chain",
+      "has_parent": false
+    }
+  ],
+  "run_url": "https://smith.langchain.com/o/469be547-b9ef-43a4-9b45-282c5ea19c57/projects/p/6553e3a7-ae69-44b5-9db3-f0d759462037/r/01a23177-0149-7716-a933-5e8681a51c58?poll=true"
+}

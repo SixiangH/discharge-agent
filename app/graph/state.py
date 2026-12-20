@@ -26,11 +26,15 @@ class DischargeAgentState(TypedDict, total=False):
     medication_schedule_findings: list[dict[str, Any]]
     follow_up_tasks: list[str]
     safety_findings: list[dict[str, Any]]
+    evidence_verification: dict[str, Any]
+    review_policy: dict[str, Any]
+    draft_revision: int
     risk_level: Literal["low", "medium", "high"]
     human_review_status: Literal["pending", "approved", "edited", "rejected", "escalated"]
     reviewer_decision: str
     reviewer_id: str
     reviewer_role: Literal["clinician", "pharmacist"]
+    acknowledged_findings: list[str]
     reviewer_notes: str
     reviewer_edits: dict[str, list[str]]
     final_discharge_plan: dict[str, Any]

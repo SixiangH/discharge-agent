@@ -7,7 +7,7 @@ const path = require('node:path');
 async function main() {
   const html = fs.readFileSync(path.join(__dirname, '../app/api/reviewer_ui.py'), 'utf8');
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
-    .replace(/loadDemoCases\(\);\s*loadCases\(\);\s*$/, '');
+    .replace(/loadDemoCases\(\);\s*loadCases\(\);\s*reconnectJob\(\);\s*$/, '');
   const catalogue = fs.readdirSync(path.join(__dirname, '../app/data/demo_cases')).filter(n => n.endsWith('.json')).sort().map(name => ({
     id: name.slice(0, -5), name, description: 'Synthetic example',
     case: JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/demo_cases', name), 'utf8')),

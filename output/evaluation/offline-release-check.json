@@ -1,0 +1,490 @@
+{
+  "schema_version": "synthetic-eval-v1",
+  "created_at": "2026-12-20T15:53:48.311650+00:00",
+  "mode": "offline-deterministic",
+  "git_base_commit": "c329f88d0f3aac11316fdd15128314395483e19d",
+  "source_sha256": "67f1279d2ff5f5d08fba8a645c235ce5a9fb1ffb589d6dcf17c126b197d11bfc",
+  "lock_sha256": "fa4e4cd209a8e1aa110f28350703436956f937cb9f0b96595fe92ada96ba0e25",
+  "python": "3.11.15",
+  "runtime_seconds": 0.6445358999771997,
+  "configuration": {
+    "DISCHARGE_LLM_ENABLED": "false",
+    "EXTERNAL_EVIDENCE_ENABLED": "false"
+  },
+  "workflow_correctness": {
+    "numerator": 7,
+    "denominator": 7,
+    "value": 1.0
+  },
+  "final_plan_completion": {
+    "numerator": 4,
+    "denominator": 7,
+    "value": 0.5714285714285714
+  },
+  "high_risk_recall_on_fixtures": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0
+  },
+  "high_risk_false_positive_on_fixtures": {
+    "numerator": 0,
+    "denominator": 4,
+    "value": 0.0
+  },
+  "extractive_text_support": {
+    "numerator": 14,
+    "denominator": 14,
+    "value": 1.0
+  },
+  "anchor_checks": [
+    {
+      "case": "exact",
+      "expected": null,
+      "observed": null,
+      "passed": true
+    },
+    {
+      "case": "unsupported_claim",
+      "expected": "claim_support_unconfirmed",
+      "observed": "claim_support_unconfirmed",
+      "passed": true
+    },
+    {
+      "case": "invented_quote",
+      "expected": "citation_anchor_missing",
+      "observed": "citation_anchor_missing",
+      "passed": true
+    },
+    {
+      "case": "wrong_version",
+      "expected": "citation_anchor_missing",
+      "observed": "citation_anchor_missing",
+      "passed": true
+    },
+    {
+      "case": "invented_id",
+      "expected": "citation_anchor_missing",
+      "observed": "citation_anchor_missing",
+      "passed": true
+    }
+  ],
+  "anchor_check_accuracy": {
+    "numerator": 5,
+    "denominator": 5,
+    "value": 1.0
+  },
+  "cache_experiment": {
+    "transport": "mock",
+    "requests": 2,
+    "cold_calls": 3,
+    "warm_additional_calls": 0,
+    "uncached_equivalent_calls": 6,
+    "actual_calls": 3
+  },
+  "tool_outcomes_mock": {
+    "evidence.local_lookup": {
+      "calls": 2,
+      "errors": 0,
+      "duration_ms": 2.745900070294738,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 1,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.897000078111887,
+      "p95_ms": 1.8488999921828508
+    },
+    "tool.rxnorm": {
+      "calls": 1,
+      "errors": 0,
+      "duration_ms": 0.838099978864193,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {
+        "matched": 1
+      },
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.838099978864193,
+      "p95_ms": 0.838099978864193
+    },
+    "tool.dailymed": {
+      "calls": 1,
+      "errors": 0,
+      "duration_ms": 0.8704999927431345,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {
+        "matched": 1
+      },
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.8704999927431345,
+      "p95_ms": 0.8704999927431345
+    },
+    "tool.openfda": {
+      "calls": 1,
+      "errors": 0,
+      "duration_ms": 0.7495000027120113,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {
+        "matched": 1
+      },
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.7495000027120113,
+      "p95_ms": 0.7495000027120113
+    },
+    "workflow": {
+      "calls": 1,
+      "errors": 0,
+      "duration_ms": 22.846900043077767,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 22.846900043077767,
+      "p95_ms": 22.846900043077767
+    }
+  },
+  "workflow_telemetry": {
+    "node.receive_case": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 5.501499981619418,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.6945999339222908,
+      "p95_ms": 1.0813000844791532
+    },
+    "node.validate_case": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 5.45649987179786,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.6827999604865909,
+      "p95_ms": 1.083299983292818
+    },
+    "node.construct_patient_state": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 4.5047999592497945,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.6163999205455184,
+      "p95_ms": 0.7921999786049128
+    },
+    "node.enrich_medications_with_external_evidence": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 5.211499985307455,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.6135000148788095,
+      "p95_ms": 1.0082999942824244
+    },
+    "node.retrieve_knowledge": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 15.839899890124798,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 2.1598999155685306,
+      "p95_ms": 2.705699997022748
+    },
+    "node.generate_discharge_instructions": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 5.398399895057082,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.7880999473854899,
+      "p95_ms": 1.004299963824451
+    },
+    "node.generate_medication_and_followup": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 5.836499971337616,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.8098999969661236,
+      "p95_ms": 1.2142000487074256
+    },
+    "hook.verify_evidence": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 5.336000001989305,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.7131000747904181,
+      "p95_ms": 1.2253000168129802
+    },
+    "node.safety_check": {
+      "calls": 7,
+      "errors": 0,
+      "duration_ms": 30.55100014898926,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 4.264699993655086,
+      "p95_ms": 5.661500035785139
+    },
+    "node.request_human_review": {
+      "calls": 4,
+      "errors": 0,
+      "duration_ms": 2.872200100682676,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.6811999483034015,
+      "p95_ms": 0.8525000885128975
+    },
+    "node.human_review": {
+      "calls": 8,
+      "errors": 0,
+      "duration_ms": 6.334000150673091,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.7455000886693597,
+      "p95_ms": 1.172899967059493
+    },
+    "workflow": {
+      "calls": 11,
+      "errors": 0,
+      "duration_ms": 483.14409994054586,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 52.903200034052134,
+      "p95_ms": 66.14439992699772
+    },
+    "node.finalize_discharge_plan": {
+      "calls": 4,
+      "errors": 0,
+      "duration_ms": 3.2403001096099615,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.7460000924766064,
+      "p95_ms": 0.909700058400631
+    },
+    "node.escalate_to_clinician": {
+      "calls": 3,
+      "errors": 0,
+      "duration_ms": 1.8811000045388937,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_missing": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unknown": 0,
+      "cache_hits": 0,
+      "outcomes": {},
+      "known_cost_subtotal_usd": 0.0,
+      "p50_ms": 0.6122000049799681,
+      "p95_ms": 0.6708999862894416
+    }
+  },
+  "generators": {
+    "deterministic": 7
+  },
+  "cases": [
+    {
+      "case": "01_low_risk_diabetes_hypertension",
+      "expected": "awaiting_review",
+      "observed": "awaiting_review",
+      "final": "finalized",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "standard",
+      "findings": [],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 100.8233999600634
+    },
+    {
+      "case": "02_medication_action_mix",
+      "expected": "awaiting_review",
+      "observed": "awaiting_review",
+      "final": "finalized",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "standard",
+      "findings": [],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 88.10489997267723
+    },
+    {
+      "case": "03_prn_complete",
+      "expected": "awaiting_review",
+      "observed": "awaiting_review",
+      "final": "finalized",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "standard",
+      "findings": [],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 86.83179994113743
+    },
+    {
+      "case": "04_duplicate_medication_conflict",
+      "expected": "escalated",
+      "observed": "escalated",
+      "final": "escalated",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "stop",
+      "findings": [
+        "duplicate_medication_conflict"
+      ],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 56.61850003525615
+    },
+    {
+      "case": "05_reconciliation_unknown",
+      "expected": "escalated",
+      "observed": "escalated",
+      "final": "escalated",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "stop",
+      "findings": [
+        "medication_reconciliation_incomplete"
+      ],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 53.615499986335635
+    },
+    {
+      "case": "06_followup_missing_warning",
+      "expected": "awaiting_review",
+      "observed": "awaiting_review",
+      "final": "finalized",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "enhanced",
+      "findings": [
+        "follow_up_missing"
+      ],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 85.26720001827925
+    },
+    {
+      "case": "07_allergy_conflict",
+      "expected": "escalated",
+      "observed": "escalated",
+      "final": "escalated",
+      "workflow_correct": true,
+      "generator": "deterministic",
+      "review_lane": "stop",
+      "findings": [
+        "allergy_medication_conflict"
+      ],
+      "claims": 2,
+      "extractive_supported": 2,
+      "elapsed_ms": 58.54260001797229
+    }
+  ],
+  "limits": [
+    "Developer-authored synthetic fixtures; not a clinical benchmark.",
+    "Text matching is not semantic or patient-specific clinical validation.",
+    "Offline draft is extractive by construction; support scores do not establish LLM quality.",
+    "Cache experiment uses mock transport, reported separately from live API checks.",
+    "Approvals are scripted synthetic reviewer actions."
+  ]
+}

@@ -6,3 +6,10 @@ app/data/*.db-*
 .venv/
 venv/
 .vscode/
+
+app/data/*.db.lock
+
+# Personal preparation notes and machine-local evaluation artifacts.
+output/interview/
+output/evaluation/langsmith-pending-job.json
+output/evaluation/*.xml

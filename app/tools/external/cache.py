@@ -1,4 +1,5 @@
 """TTL cache for public evidence responses; never stores a patient payload."""
+from contextlib import contextmanager
 
 import json
 import sqlite3
@@ -42,10 +43,15 @@ class ExternalEvidenceCache:
                     payload_json=excluded.payload_json, expires_at=excluded.expires_at, created_at=excluded.created_at
             """, (self._key(namespace, query), json.dumps(payload), (now + timedelta(hours=ttl_hours)).isoformat(), now.isoformat()))
 
-    def _connection(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.path)
+    @contextmanager
+    def _connection(self):
+        connection = sqlite3.connect(self.path if hasattr(self, "path") else self.database_path, timeout=30)
         connection.row_factory = sqlite3.Row
-        return connection
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
 
     @staticmethod
     def _key(namespace: str, query: dict[str, str]) -> str:

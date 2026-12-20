@@ -1,6 +1,6 @@
 """Typed contracts for the simulated discharge-planning prototype."""
 
-from typing import Literal
+from typing import Literal, Any
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -118,10 +118,17 @@ class ReviewDecision(BaseModel):
     reviewer_id: str = Field(min_length=1)
     reviewer_role: Literal["clinician", "pharmacist"] = "clinician"
     notes: str = ""
+    acknowledged_findings: list[str] = Field(default_factory=list)
+    expected_revision: int | None = Field(default=None, ge=1)
     edits: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class FinalDischargePlan(BaseModel):
+    warning_notes: list[str] = Field(default_factory=list)
+    evidence_verification: dict[str, Any] = Field(default_factory=dict)
+    review_policy: dict[str, Any] = Field(default_factory=dict)
+    draft_revision: int = 1
+    acknowledged_findings: list[str] = Field(default_factory=list)
     patient_id: str
     status: Literal["finalized", "rejected", "escalated"]
     discharge_instructions: list[str] = Field(default_factory=list)

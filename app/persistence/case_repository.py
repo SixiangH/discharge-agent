@@ -1,4 +1,5 @@
 """SQLite storage for case snapshots and immutable audit events."""
+from contextlib import contextmanager
 
 import json
 import sqlite3
@@ -13,10 +14,15 @@ class CaseRepository:
         self.database_path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
-    def _connection(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.database_path)
+    @contextmanager
+    def _connection(self):
+        connection = sqlite3.connect(self.path if hasattr(self, "path") else self.database_path, timeout=30)
         connection.row_factory = sqlite3.Row
-        return connection
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
 
     def _initialize(self) -> None:
         with self._connection() as connection:

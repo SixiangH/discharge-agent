@@ -1,6 +1,8 @@
 """The bounded LangGraph workflow for the simulated prototype."""
 
 from typing import Any
+from functools import partial
+from app.services.observability import observed
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, StateGraph
@@ -28,22 +30,22 @@ def route_after_review(state: dict[str, Any]) -> str:
     )
 
 
-def build_graph(checkpointer: Any | None = None):
+def build_graph(checkpointer: Any | None = None, evidence_path=None):
     workflow = StateGraph(DischargeAgentState)
-    workflow.add_node("receive_case", receive_case)
-    workflow.add_node("validate_case", validate_case)
-    workflow.add_node("construct_patient_state", construct_patient_state)
-    workflow.add_node("enrich_medications_with_external_evidence", enrich_medications_with_external_evidence)
-    workflow.add_node("retrieve_knowledge", retrieve_knowledge)
-    workflow.add_node("generate_discharge_instructions", generate_discharge_instructions)
-    workflow.add_node("generate_medication_and_followup", generate_medication_and_followup)
-    workflow.add_node("safety_check", safety_check)
-    workflow.add_node("request_human_review", request_human_review)
-    workflow.add_node("human_review", human_review)
-    workflow.add_node("apply_reviewer_edits", apply_reviewer_edits)
-    workflow.add_node("finalize_discharge_plan", finalize_discharge_plan)
-    workflow.add_node("reject_discharge_plan", reject_discharge_plan)
-    workflow.add_node("escalate_to_clinician", escalate_to_clinician)
+    workflow.add_node("receive_case", observed("node.receive_case")(receive_case))
+    workflow.add_node("validate_case", observed("node.validate_case")(validate_case))
+    workflow.add_node("construct_patient_state", observed("node.construct_patient_state")(construct_patient_state))
+    workflow.add_node("enrich_medications_with_external_evidence", observed("node.enrich_medications_with_external_evidence")(partial(enrich_medications_with_external_evidence, evidence_path=evidence_path)))
+    workflow.add_node("retrieve_knowledge", observed("node.retrieve_knowledge")(partial(retrieve_knowledge, evidence_path=evidence_path)))
+    workflow.add_node("generate_discharge_instructions", observed("node.generate_discharge_instructions")(generate_discharge_instructions))
+    workflow.add_node("generate_medication_and_followup", observed("node.generate_medication_and_followup")(generate_medication_and_followup))
+    workflow.add_node("safety_check", observed("node.safety_check")(safety_check))
+    workflow.add_node("request_human_review", observed("node.request_human_review")(request_human_review))
+    workflow.add_node("human_review", observed("node.human_review")(human_review))
+    workflow.add_node("apply_reviewer_edits", observed("node.apply_reviewer_edits")(apply_reviewer_edits))
+    workflow.add_node("finalize_discharge_plan", observed("node.finalize_discharge_plan")(finalize_discharge_plan))
+    workflow.add_node("reject_discharge_plan", observed("node.reject_discharge_plan")(reject_discharge_plan))
+    workflow.add_node("escalate_to_clinician", observed("node.escalate_to_clinician")(escalate_to_clinician))
     workflow.set_entry_point("receive_case")
     workflow.add_edge("receive_case", "validate_case")
     workflow.add_conditional_edges("validate_case", route_after_validation, {"continue": "construct_patient_state", "escalate": "escalate_to_clinician"})

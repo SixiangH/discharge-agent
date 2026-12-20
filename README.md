@@ -1,5 +1,25 @@
 # Discharge Planning Agent
 
+## Resume-standard engineering revision
+
+The local engineering revision adds a durable SQLite message queue, revisioned
+and idempotent review, evidence snapshots with approval/freshness gates, an
+original-quote Post Hook, configurable review thresholds, local span/token
+metrics, optional LangSmith export, and reproducible evaluation. Start with
+[implementation and reproduction](docs/resume_implementation.md).
+
+Use the isolated `.venv` and locked dependencies for this revision. The browser
+now submits queued jobs and reconnects after reload. The embedded consumer is
+enabled by default; `python -m app.worker` runs the consumer in a separate process.
+Final human approval remains required, including the standard review lane.
+
+The historical Render demo below requires a separate deployment to receive this
+revision. LangSmith cloud delivery was verified with a synthetic local run;
+configure your own credentials to export traces. Local metrics need no account.
+The release checks passed 51 pytest items, the dashboard JavaScript check and
+all seven expected synthetic workflow paths. See the
+[evaluation report](output/evaluation/offline-release-check.json).
+
 This project is a LangGraph-based, simulated discharge-planning prototype. It is
 an assistive teaching demonstration, not clinical decision support, and must not
 be used with real patient data.
@@ -65,8 +85,9 @@ redeploy, or idle spin-down; open the dashboard before the presentation to warm 
 For a demonstration from another computer, choose **Built-in demo cases**, inspect
 the filled JSON and select **Create draft**. No download or local file is needed.
 The catalogue is served read-only at `GET /demo-cases`; loading it makes no model
-call and creates no saved case. Every submission still uses `POST /cases` and the
-normal safety and human-review gates. Repeated submissions create new runs.
+call and creates no saved case. This revision submits through `POST /jobs/cases`
+and the normal safety and human-review gates; `POST /cases` remains available
+for synchronous API compatibility. New idempotency keys create new jobs.
 
 ## Prototype capabilities
 
